@@ -6,7 +6,7 @@ namespace ProductManagement.Api.Services;
 public interface IProductService
 {
     Task<List<Product>> GetAllAsync();
-    Task<List<Product>> GetFilteredAsync(int price);
+    Task<IEnumerable<Product>> GetFilteredAsync(ProductFilterDto filter);
 
     Task<Product?> GetByIdAsync(int id);
 

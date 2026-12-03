@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using ProductManagement.Api.DTOs;
+using ProductManagement.Api.Models;
 using ProductManagement.Api.Services;
 
 namespace ProductManagement.Api.Controllers;
@@ -23,10 +24,10 @@ public class ProductsController : ControllerBase
         return Ok(products);
     }
 
-    [HttpGet("price")]
-    public async Task<IActionResult> GetFilteredAll([FromQuery] int price)
+    [HttpGet("filter")]
+    public async Task<IActionResult> GetFilteredAll([FromQuery] ProductFilterDto filter)
     {
-        var products = await _productService.GetFilteredAsync(price);
+        var products = await _productService.GetFilteredAsync(filter);
 
         return Ok(products);
     }

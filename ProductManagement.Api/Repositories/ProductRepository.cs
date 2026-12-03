@@ -18,9 +18,26 @@ public class ProductRepository : IProductRepository
         return await _context.Products.AsNoTracking().ToListAsync();
     }
 
-    public async Task<List<Product>> GetFilteredAsync(int price)
+    public async Task<IEnumerable<Product>> GetFilteredAsync(ProductFilterDto filter)
     {
-        return await _context.Products.AsNoTracking().Where(p => p.Price >= price).ToListAsync();
+        var query = _context.Products.AsNoTracking().AsQueryable();
+
+        if (!string.IsNullOrWhiteSpace(filter.Name))
+        {
+            query = query.Where(x => x.Name.Contains(filter.Name));
+        }
+
+        if (filter.MinPrice.HasValue)
+        {
+            query = query.Where(x => x.Price >= filter.MinPrice.Value);
+        }
+
+        if (filter.MaxPrice.HasValue)
+        {
+            query = query.Where(x => x.Price <= filter.MaxPrice.Value);
+        }
+
+       return await query.ToListAsync();
     }
 
     public async Task<Product?> GetByIdAsync(int id)
