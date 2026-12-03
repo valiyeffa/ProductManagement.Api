@@ -17,6 +17,11 @@ public class ProductService : IProductService
     {
         return await _productRepository.GetAllAsync();
     }
+    
+    public async Task<List<Product>> GetFilteredAsync(int price)
+    {
+        return await _productRepository.GetFilteredAsync(price);
+    }
 
     public async Task<Product?> GetByIdAsync(int id)
     {

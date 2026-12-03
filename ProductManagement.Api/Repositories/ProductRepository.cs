@@ -15,7 +15,12 @@ public class ProductRepository : IProductRepository
 
     public async Task<List<Product>> GetAllAsync()
     {
-        return await _context.Products.ToListAsync();
+        return await _context.Products.AsNoTracking().ToListAsync();
+    }
+
+    public async Task<List<Product>> GetFilteredAsync(int price)
+    {
+        return await _context.Products.AsNoTracking().Where(p => p.Price >= price).ToListAsync();
     }
 
     public async Task<Product?> GetByIdAsync(int id)

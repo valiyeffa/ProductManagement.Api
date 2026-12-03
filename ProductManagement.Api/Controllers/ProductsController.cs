@@ -23,6 +23,14 @@ public class ProductsController : ControllerBase
         return Ok(products);
     }
 
+    [HttpGet("price")]
+    public async Task<IActionResult> GetFilteredAll([FromQuery] int price)
+    {
+        var products = await _productService.GetFilteredAsync(price);
+
+        return Ok(products);
+    }
+
     [HttpGet("{id:int}")]
     public async Task<IActionResult> GetById(int id)
     {

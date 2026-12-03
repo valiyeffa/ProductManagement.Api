@@ -5,6 +5,7 @@ namespace ProductManagement.Api.Repositories;
 public interface IProductRepository
 {
     Task<List<Product>> GetAllAsync();
+    Task<List<Product>> GetFilteredAsync(int price);
 
     Task<Product?> GetByIdAsync(int id);
 
