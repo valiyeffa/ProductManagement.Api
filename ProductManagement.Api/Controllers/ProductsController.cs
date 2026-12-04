@@ -17,9 +17,25 @@ public class ProductsController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<IActionResult> GetAll()
+    public async Task<IActionResult> GetAll(int pageNumber, int pageSize)
     {
-        var products = await _productService.GetAllAsync();
+        var products = await _productService.GetAllAsync(pageNumber, pageSize);
+
+        return Ok(products);
+    }
+
+    [HttpGet("expensiveProduct")]
+    public async Task<IActionResult> GetExpensiveProduct()
+    {
+        var products = await _productService.GetExpensiveProductsAsync();
+
+        return Ok(products);
+    }
+
+    [HttpGet("productCount")]
+    public async Task<IActionResult> GetProductCount()
+    {
+        var products = await _productService.GetProductCountAsync();
 
         return Ok(products);
     }

@@ -13,11 +13,21 @@ public class ProductService : IProductService
         _productRepository = productRepository;
     }
 
-    public async Task<List<Product>> GetAllAsync()
+    public async Task<List<Product>> GetAllAsync(int pageNumber, int pageSize)
     {
-        return await _productRepository.GetAllAsync();
+        return await _productRepository.GetAllAsync(pageNumber, pageSize);
     }
-    
+
+    public async Task<int> GetProductCountAsync()
+    {
+        return await _productRepository.GetProductCountAsync();
+    }
+
+    public async Task<Product> GetExpensiveProductsAsync()
+    {
+        return await _productRepository.GetExpensiveProductsAsync();
+    }
+
     public async Task<IEnumerable<Product>> GetFilteredAsync(ProductFilterDto filter)
     {
         return await _productRepository.GetFilteredAsync(filter);

@@ -5,8 +5,13 @@ namespace ProductManagement.Api.Services;
 
 public interface IProductService
 {
-    Task<List<Product>> GetAllAsync();
+    Task<List<Product>> GetAllAsync(int pageNumber, int pageSize);
+    
     Task<IEnumerable<Product>> GetFilteredAsync(ProductFilterDto filter);
+
+    Task<int> GetProductCountAsync();
+    
+    Task<Product> GetExpensiveProductsAsync();
 
     Task<Product?> GetByIdAsync(int id);
 

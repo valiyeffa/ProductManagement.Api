@@ -13,9 +13,15 @@ public class ProductRepository : IProductRepository
         _context = context;
     }
 
-    public async Task<List<Product>> GetAllAsync()
+    public async Task<List<Product>> GetAllAsync(int pageNumber, int pageSize)
     {
-        return await _context.Products.AsNoTracking().ToListAsync();
+        return await _context.Products.AsNoTracking().OrderBy(p => p.Id).Skip((pageNumber - 1) * pageSize)
+            .Take(pageSize).ToListAsync();
+    }
+
+    public async Task<int> GetProductCountAsync()
+    {
+        return await _context.Products.CountAsync();
     }
 
     public async Task<IEnumerable<Product>> GetFilteredAsync(ProductFilterDto filter)
@@ -37,7 +43,12 @@ public class ProductRepository : IProductRepository
             query = query.Where(x => x.Price <= filter.MaxPrice.Value);
         }
 
-       return await query.ToListAsync();
+        return await query.ToListAsync();
+    }
+
+    public async Task<Product> GetExpensiveProductsAsync()
+    {
+        return await _context.Products.OrderByDescending(p => p.Price).FirstOrDefaultAsync();
     }
 
     public async Task<Product?> GetByIdAsync(int id)

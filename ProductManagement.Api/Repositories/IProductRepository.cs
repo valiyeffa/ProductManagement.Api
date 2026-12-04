@@ -4,8 +4,13 @@ namespace ProductManagement.Api.Repositories;
 
 public interface IProductRepository
 {
-    Task<List<Product>> GetAllAsync();
+    Task<List<Product>> GetAllAsync(int pageNumber, int pageSize);
+
     Task<IEnumerable<Product>> GetFilteredAsync(ProductFilterDto filter);
+
+    Task<Product> GetExpensiveProductsAsync();
+
+    Task<int> GetProductCountAsync();
 
     Task<Product?> GetByIdAsync(int id);
 
